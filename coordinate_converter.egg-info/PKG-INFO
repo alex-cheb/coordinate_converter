@@ -20,6 +20,7 @@ Requires-Dist: pyproj>=3.4.0
 Requires-Dist: ttkbootstrap>=1.10.0
 Requires-Dist: packaging>=21.0
 Requires-Dist: tkintermapview>=1.0.0
+Requires-Dist: Flask>=2.3
 Provides-Extra: dev
 Requires-Dist: pytest>=7.0.0; extra == "dev"
 Requires-Dist: hypothesis>=6.0.0; extra == "dev"

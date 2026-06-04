@@ -1,0 +1,78 @@
+<html>
+    <head>
+        <title>Coordinate Converter</title>
+        <link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css">
+        <link rel="stylesheet" href="../static/style.css">
+        <script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+        <script>
+            document.addEventListener('DOMContentLoaded', () => {
+                const map = L.map('map').setView([0, 0], 2);
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; OpenStreetMap contributors'
+                }).addTo(map);
+                
+                let currentMarker = null; 
+
+                window.updateMap = function(lat, lon) {
+                    if (currentMarker) {
+                        map.removeLayer(currentMarker);
+                    }
+                    map.setView([lat, lon], 12);
+                    currentMarker = L.marker([lat, lon]).addTo(map);
+                };
+            });
+        </script>
+        <script src="../static/app.js"></script>
+    </head>
+    <body>
+    <div class = "flex-container">
+    <section id="converter-panel">
+        <h1>Coordinate Converter</h1>
+        <form id="convert-form">
+            <select name="input_system" id="system-select" class="system-select">
+                <option value="geographic" data-type="decimal" data-hint="Latitude / longitude in decimal degrees, WGS-84">Geographic Decimal (lat/lon)</option>
+                <option value="geographic" data-type="dms" data-hint="Zone, easting, northing">Geographic DMS</option>
+                <option value="mgrs" data-hint="Grid zone designator, square ID, easting, northing">MGRS</option>
+                <option value="usk2000" data-hint="Longitude / latitude in decimal degrees ">USK-2000</option>
+            </select>
+            <div class="system-hint" id="system-hint">Latitude / longitude in decimal degrees</div>
+            <div class="input-line">
+            <label for="latitude">Latitude:</label>
+            <input type="text" id="latitude" name="latitude" required disabled class="input-field"><br><br>
+            </div>
+            <div class="input-line">
+            <label for="longitude">Longitude:</label>
+            <input type="text" id="longitude" name="longitude" required disabled class="input-field"><br><br>
+            </div>
+            <div class="input-line">
+            <label for="geo-coord-string">DMS:</label>
+            <input type="text" id="geo-coord-string" name="geo-coord-string" required disabled class="input-field"><br><br>
+            </div>
+            <div class="input-line">
+            <label for="x-coord">X:</label>
+            <input type="text" id="x-coord" name="x-coord" required disabled class="input-field"><br><br>
+            </div>
+            <div class="input-line">
+            <label for="y-coord">Y:</label>
+            <input type="text" id="y-coord" name="y-coord" required disabled class="input-field"><br><br>
+            </div>
+            <div class="input-line">
+            <label for="mgrs">MGRS:</label>
+            <input type="text" id="mgrs" name="mgrs" required disabled class="input-field"><br><br>
+            </div>
+            <input type="submit" value="Convert" id="convert-btn">
+        </form>
+        <div id="results-container" style="display:none;">
+            <h3>Converted Coordinates:</h2>
+            <div id="results"></div>
+        </div>
+    </section>
+<section id="map-panel">
+    <h2>Map</h2>
+    <div id="map"></div>
+    
+</section>
+
+</div>
+       
+</body></html>
